@@ -17,6 +17,7 @@ export const databaseProviders = [{
                 break;
             case PRODUCTION:
                 config = databaseConfig.production;
+                break;
             default:
                 config = databaseConfig.development;
         }
