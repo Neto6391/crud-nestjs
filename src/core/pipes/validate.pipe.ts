@@ -10,6 +10,7 @@ export class ValidateInputPipe extends ValidationPipe {
                 console.log(e);
                 throw new UnprocessableEntityException(this.handleError(e.getResponse()));
             }
+        throw e;
         }
     }
 
