@@ -1,4 +1,4 @@
-import { IsEmail, IsEnum, IsNotEmpty, MinLength } from "class-validator";
+import { IsEmail, IsEnum, IsNotEmpty, MaxLength, MinLength } from "class-validator";
 
 enum Gender {
     MALE = 'male',
@@ -15,6 +15,7 @@ export class UserDto {
     
     @IsNotEmpty()
     @MinLength(6)
+    @MaxLength(72)
     readonly password: string;
     
     @IsNotEmpty()
