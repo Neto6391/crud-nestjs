@@ -36,7 +36,8 @@ export class AuthService {
     public async create(user) {
         const pass = await this.hashPassword(user.password);
 
-        const newUser = await this.userService.create({ ...user, password: pass });
+        const { id, createdAt, ...userData } = user;
+        const newUser = await this.userService.create({ ...userData, password: pass });
         const { password, ...result } = newUser['dataValues'];
         
         const token = await this.generateToken(result);
