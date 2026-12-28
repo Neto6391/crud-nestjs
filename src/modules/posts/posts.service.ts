@@ -11,7 +11,8 @@ export class PostsService {
     ) {}
 
     async create(post: PostDto, userId): Promise<Post> {
-        return await this.postRepository.create<Post>({ ...post, userId })
+        const { id: _id, createdAt: _createdAt, ...postData } = post;
+        return await this.postRepository.create<Post>({ ...postData, userId })
     }
 
     async findAll(): Promise<Post[]> {
