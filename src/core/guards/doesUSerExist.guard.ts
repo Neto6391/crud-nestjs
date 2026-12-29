@@ -16,7 +16,10 @@ export class DoesUserExist implements CanActivate {
     }
 
     async validateRequest(request) {
-        const userExist = await this.userService.findOneByEmail(request.body.email);
+        const email = request.body?.email;
+        const userExist = typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+            ? await this.userService.findOneByEmail(email)
+            : false;
         if (userExist) {
             throw new ForbiddenException('This email already exist');
         }
