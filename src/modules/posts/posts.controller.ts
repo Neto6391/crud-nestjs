@@ -1,4 +1,4 @@
-import { Body, Controller, Get, NotFoundException, Param, Post, UseGuards, Request, Put, Delete } from '@nestjs/common';
+import { Body, Controller, Get, NotFoundException, Param, ParseIntPipe, Post, UseGuards, Request, Put, Delete } from '@nestjs/common';
 import { PostsService } from './posts.service';
 import { Post as PostEntity } from './post.entity';
 import { AuthGuard } from '@nestjs/passport';
@@ -16,7 +16,7 @@ export class PostsController {
     }
 
     @Get(':id')
-    async findOne(@Param('id') id: number): Promise<PostEntity> {
+    async findOne(@Param('id', ParseIntPipe) id: number): Promise<PostEntity> {
         const post = await this.postService.findOne(id);
 
         if (!post) {
@@ -33,7 +33,7 @@ export class PostsController {
 
     @UseGuards(AuthGuard('jwt'))
     @Put(':id')
-    async update(@Param('id') id: number, @Body() post: PostDto,  @Request() req): Promise<PostEntity> {
+    async update(@Param('id', ParseIntPipe) id: number, @Body() post: PostDto,  @Request() req): Promise<PostEntity> {
         const { numberOfAffectedRows, updatedPost } = await this.postService.update(id, post, req.user.id);
 
         if (numberOfAffectedRows === 0) {
@@ -45,7 +45,7 @@ export class PostsController {
 
     @UseGuards(AuthGuard('jwt'))
     @Delete(':id')
-    async remove(@Param('id') id: number, @Request() req) {
+    async remove(@Param('id', ParseIntPipe) id: number, @Request() req) {
         const deleted = await this.postService.delete(id, req.user.id);
 
         if (deleted === 0) {
